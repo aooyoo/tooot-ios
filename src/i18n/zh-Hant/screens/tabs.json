@@ -76,6 +76,15 @@
       "lists": {
         "name": "列表"
       },
+      "neodb": {
+        "name": "我的 NeoDB",
+        "description": "NeoDB 使用者名稱，例如 neodb（也可以直接貼上主頁連結）",
+        "placeholder": "neodb",
+        "save": "儲存",
+        "open": "開啟主頁",
+        "unset": "點此填寫你的 NeoDB 使用者名稱",
+        "clear": "清除"
+      },
       "push": {
         "name": "推播通知"
       },

@@ -1,9 +1,10 @@
 import { MenuContainer, MenuRow } from '@components/Menu'
+import openLink from '@components/openLink'
 import { useNavigation } from '@react-navigation/native'
 import { useAnnouncementQuery } from '@utils/queryHooks/announcement'
 import { useListsQuery } from '@utils/queryHooks/lists'
 import { useFollowedTagsQuery } from '@utils/queryHooks/tags'
-import { useAccountStorage } from '@utils/storage/actions'
+import { useAccountStorage, useGlobalStorage } from '@utils/storage/actions'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -39,6 +40,7 @@ const Collections: React.FC = () => {
   })
 
   const [instancePush] = useAccountStorage.object('push')
+  const [neodb] = useGlobalStorage.string('app.neodb')
 
   return (
     <MenuContainer>
@@ -91,6 +93,19 @@ const Collections: React.FC = () => {
           onPress={() => navigation.navigate('Screen-Announcements', { showAll: true })}
         />
       ) : null}
+      <MenuRow
+        iconFront='book-open'
+        iconBack={neodb ? 'external-link' : 'chevron-right'}
+        title={t('screenTabs:me.stacks.neodb.name')}
+        description={
+          neodb ? `@${neodb}` : t('screenTabs:me.stacks.neodb.unset')
+        }
+        onPress={() =>
+          neodb
+            ? openLink(`https://neodb.social/@${encodeURIComponent(neodb)}/`)
+            : navigation.navigate('Tab-Me-Neodb')
+        }
+      />
       <MenuRow
         iconFront={instancePush ? 'bell' : 'bell-off'}
         iconBack='chevron-right'

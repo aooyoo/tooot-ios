@@ -19,6 +19,7 @@ export type GlobalV0 = {
   'app.auto_play_gifv'?: boolean
   'app.connect'?: boolean
   'app.bark'?: string
+  'app.neodb'?: string
 
   //// account
   // string

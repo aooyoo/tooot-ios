@@ -76,6 +76,15 @@
       "lists": {
         "name": "Lists"
       },
+      "neodb": {
+        "name": "My NeoDB",
+        "description": "NeoDB username, e.g. neodb (a profile link works too)",
+        "placeholder": "neodb",
+        "save": "Save",
+        "open": "Open profile",
+        "unset": "Tap to set your NeoDB username",
+        "clear": "Clear"
+      },
       "push": {
         "name": "Push Notification"
       },

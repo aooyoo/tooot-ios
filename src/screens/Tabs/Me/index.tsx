@@ -12,6 +12,7 @@ import TabMeList from './List'
 import TabMeListAccounts from './List/Accounts'
 import TabMeListEdit from './List/Edit'
 import TabMeListList from './List/List'
+import TabMeNeodb from './Neodb'
 import TabMePreferences from './Preferences'
 import TabMeProfile from './Profile'
 import TabMePush from './Push'
@@ -99,6 +100,14 @@ const TabMe: React.FC = () => {
         options={({ navigation }: any) => ({
           title: t('me.stacks.lists.name'),
           headerLeft: () => <HeaderLeft onPress={() => navigation.pop(1)} />
+        })}
+      />
+      <Stack.Screen
+        name='Tab-Me-Neodb'
+        component={TabMeNeodb}
+        options={({ navigation }) => ({
+          title: t('me.stacks.neodb.name'),
+          headerLeft: () => <HeaderLeft onPress={() => navigation.goBack()} />
         })}
       />
       <Stack.Screen
